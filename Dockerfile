@@ -1,17 +1,15 @@
-# Use the slim version of 3.11 for a smaller, faster image
-FROM python:3.11-slim
+# Use a slim image to reduce vulnerabilities
+FROM python:3.9-slim-buster
 
-# Set the working directory
 WORKDIR /app
-
-# Copy only the requirements first (this speeds up Docker builds)
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the rest of your code
 COPY . .
 
-EXPOSE 5000
+# Security: Run as a non-privileged user
+RUN useradd -m myuser
+USER myuser
 
-# Use a list format for CMD for better signal handling
+EXPOSE 5000
 CMD ["python", "app.py"]
