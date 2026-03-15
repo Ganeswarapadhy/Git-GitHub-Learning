@@ -3,10 +3,10 @@ from flask import Flask
 app = Flask(__name__)
 
 @app.route('/')
-def hello_world():
-    return 'Hello, World! .'
+def home():
+    #return {"message": "Secure Flask App is running", "status": "success"}
+    return {"My Flask App"}
+
 
 if __name__ == '__main__':
-    # host='0.0.0.0' makes the server publicly available on your network
-    # port=5000 sets the specific port address
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000)
